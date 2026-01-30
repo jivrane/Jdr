@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>jdr</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Grimoire des Roll</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=IM+Fell+English&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #1a0f0a, #050302 75%);
+            font-family: 'IM Fell English', serif;
+            color: #d6c4a1;
+        }
+
+        body {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 8vw, 76px);
+            letter-spacing: 4px;
+            color: #7a1c1c;
+            text-shadow: 2px 2px 0 #000, 0 0 30px rgba(150, 0, 0, 0.8);
+            margin-bottom: 40px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: auto;
+            padding: 45px 35px;
+            background: linear-gradient(180deg, rgba(20,10,8,0.95), rgba(5,3,2,0.98));
+            border: 16px double #3b0f0f;
+            border-radius: 32px;
+            box-shadow: 0 0 140px rgba(0,0,0,1), inset 0 0 90px rgba(0,0,0,0.95);
+            position: relative;
+        }
+
+        .container::before, .container::after {
+            content: "✠";
+            position: absolute;
+            font-size: 52px;
+            color: #5c1a1a;
+            opacity: 0.8;
+        }
+        .container::before { top: 18px; left: 22px; }
+        .container::after { bottom: 18px; right: 22px; }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            font-size: 21px;
+            color: #cbb18a;
+            text-align: left;
+        }
+
+        select, input[type=number] {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 6px;
+            padding: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            background: #140a08;
+            color: #e0cfaa;
+            border: 3px solid #3b0f0f;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 45px;
+            padding: 20px 60px;
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            letter-spacing: 3px;
+            color: #f1e6cc;
+            background: radial-gradient(circle at center, #8b1c1c, #3b0f0f 70%);
+            border: 6px solid #1f0505;
+            border-radius: 70px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(150,0,0,0.85);
+            transition: all 0.4s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 70px rgba(255,0,0,0.95);
+        }
+
+        .resultat {
+            margin-top: 50px;
+            padding: 32px;
+            background: #050302;
+            border: 9px double #3b0f0f;
+            border-radius: 24px;
+            font-size: 22px;
+            min-height: 100px;
+        }
+
+        .detail-roll {
+            font-size: 16px;
+            color: #a69076;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .historique {
+            font-size: 14px;
+            color: #7a6e5a;
+            margin-top: 15px;
+            border-top: 1px solid #3b0f0f;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Le Grimoire des Roll</h1>
+
+<div class="container">
+    <label>Type de jet :
+        <select id="typeRoll">
+            <optgroup label="⚔️ Combat">
+                <option value="attaque_cac">Attaque corps à corps</option>
+                <option value="attaque_distance">Attaque à distance</option>
+                <option value="attaque_magique">Attaque magique</option>
+                <option value="defense">Défense / Parade</option>
+                <option value="esquive">Esquive</option>
+            </optgroup>
+            <optgroup label="🛡️ Sauvegardes">
+                <option value="save_force">Force</option>
+                <option value="save_dex">Dextérité</option>
+                <option value="save_const">Constitution</option>
+                <option value="save_sag">Sagesse</option>
+            </optgroup>
+            <optgroup label="🧠 Compétences">
+                <option value="athletisme">Athlétisme</option>
+                <option value="furtivite">Furtivité</option>
+                <option value="perception">Perception</option>
+                <option value="persuasion">Persuasion</option>
+            </optgroup>
+            <optgroup label="🎲 Spéciaux">
+                <option value="avantage">Jet avec avantage</option>
+                <option value="desavantage">Jet avec désavantage</option>
+                <option value="hasard">Hasard / Aléatoire</option>
+            </optgroup>
+        </select>
+    </label>
+
+    <label>Dé :
+        <select id="de">
+            <option value="4">d4</option>
+            <option value="6">d6</option>
+            <option value="8">d8</option>
+            <option value="10">d10</option>
+            <option value="12">d12</option>
+            <option value="20" selected>d20</option>
+            <option value="100">d100</option>
+        </select>
+    </label>
+
+    <label>Modificateur (par dé lancé) :
+        <input type="number" id="modificateur" value="0">
+    </label>
+
+    <label>Nombre de dés :
+        <input type="number" id="nbDes" value="1" min="1">
+    </label>
+
+    <button onclick="lancer()">Invoquer le sort</button>
+
+    <div class="resultat" id="resultat">
+        <em>Les dés attendent votre main...</em>
+    </div>
+</div>
+
+<script>
+    let totalCumule = 0;
+    let historique = [];
+
+    function rollDie(d) {
+        return Math.floor(Math.random() * d) + 1;
+    }
+
+    function lancer() {
+        const typeRoll = document.getElementById("typeRoll").value;
+        const de = parseInt(document.getElementById("de").value);
+        const mod = parseInt(document.getElementById("modificateur").value);
+        const nbDes = parseInt(document.getElementById("nbDes").value);
+
+        let totalFinal = 0;
+        let detailsCalc = [];
+        let messageSpeciaux = "";
+        let jetsPurs = [];
+
+        // 1. Logique Spécifique : Avantage / Désavantage
+        if (typeRoll === 'avantage' || typeRoll === 'desavantage') {
+            const j1 = rollDie(de);
+            const j2 = rollDie(de);
+            const choisi = (typeRoll === 'avantage') ? Math.max(j1, j2) : Math.min(j1, j2);
+            
+            jetsPurs.push(choisi);
+            totalFinal = choisi + mod;
+            detailsCalc.push(`(${j1}, ${j2}) → choisi ${choisi} + mod ${mod}`);
+        } 
+        // 2. Logique Standard : Multi-dés avec Modificateur par dé
+        else {
+            for (let i = 0; i < nbDes; i++) {
+                const jet = rollDie(de);
+                jetsPurs.push(jet);
+                totalFinal += (jet + mod);
+                detailsCalc.push(`(${jet}${mod >= 0 ? '+' : ''}${mod})`);
+            }
+        }
+
+        // 🔥 Gestion des Critiques (uniquement sur d20)
+        if (de === 20) {
+            if (jetsPurs.includes(20)) messageSpeciaux += "🔥 <strong>CRITIQUE !</strong><br>";
+            if (jetsPurs.includes(1)) messageSpeciaux += "💀 <strong>ÉCHEC CRITIQUE !</strong><br>";
+        }
+
+        // Mise à jour de l'historique global
+        totalCumule += totalFinal;
+        historique.push(totalFinal);
+        if (historique.length > 5) historique.shift();
+
+        // Construction du message final
+        let messageHTML = messageSpeciaux;
+        messageHTML += `<div class="detail-roll">Calcul : ${detailsCalc.join(" + ")}</div>`;
+        messageHTML += `🔮 Résultat : <strong>${totalFinal}</strong><br>`;
+        messageHTML += `<div class="historique">📜 Total cumulé : ${totalCumule}<br>Record récent : ${historique.join(" | ")}</div>`;
+
+        document.getElementById("resultat").innerHTML = messageHTML;
+    }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
